@@ -1,0 +1,77 @@
+@startuml D6_use_case
+title D6. Варианты использования ИУС «BIM-Версии»
+skinparam defaultFontName Arial
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Автор модели" as A
+actor "Смежный отдел\n(проектировщик)" as S
+actor "BIM-координатор" as C
+actor "Руководитель отдела" as RO
+actor "ГИП" as G
+actor "Нормоконтролёр" as N
+actor "Специалист выпуска\nи архива" as AR
+actor "BIM-менеджер" as M
+actor "Руководство\n(директор, гл. инженер)" as D
+
+rectangle "ИУС «BIM-Версии» (плагин Revit)" {
+  package "Версии и изменения" {
+    usecase "UC-01 Опубликовать версию модели" as UC01
+    usecase "UC-02 Проверить версию\nна соответствие BIM-стандарту" as UC02
+    usecase "UC-03 Сравнить версии модели" as UC03
+    usecase "UC-04 Просмотреть историю элемента" as UC04
+  }
+  package "Координация" {
+    usecase "UC-05 Выдать задание смежнику" as UC05
+    usecase "UC-06 Исполнить / закрыть задание" as UC06
+    usecase "UC-07 Импортировать и\nклассифицировать коллизии" as UC07
+  }
+  package "Выпуск и архив" {
+    usecase "UC-08 Согласовать и выпустить\nкомплект версий" as UC08
+    usecase "UC-09 Сформировать извещение\n(ГОСТ Р 21.101, Word)" as UC09
+    usecase "UC-10 Архивировать версии" as UC10
+  }
+  package "Администрирование и аналитика" {
+    usecase "UC-11 Вести BIM-стандарт\n(правила, классификатор)" as UC11
+    usecase "UC-12 Вести настройки\n(объекты, разделы, роли)" as UC12
+    usecase "UC-13 Сформировать\nотчёты R1–R7 (Excel)" as UC13
+    usecase "UC-14 Просматривать новые версии\nи задания (окно плагина)" as UC14
+  }
+}
+
+actor "Файловый сервер\n(общая папка)" as REV <<system>>
+actor "Navisworks\n(XML-отчёт)" as CL <<system>>
+
+A --> UC01
+A --> UC03
+A --> UC04
+A --> UC05
+A --> UC09
+A --> UC14
+S --> UC03
+S --> UC06
+S --> UC14
+C --> UC03
+C --> UC04
+C --> UC05
+C --> UC07
+C --> UC13
+RO --> UC06
+RO --> UC13
+G --> UC08
+G --> UC09
+G --> UC13
+N --> UC09
+AR --> UC10
+M --> UC11
+M --> UC12
+D --> UC13
+
+UC01 ..> UC02 : <<include>>
+UC01 ..> UC03 : <<include>>
+UC05 .> UC03 : <<extend>>
+UC07 .> UC05 : <<extend>>
+
+UC01 --> REV
+UC07 --> CL
+@enduml
