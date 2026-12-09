@@ -1,0 +1,35 @@
+@startuml A4_deployment
+title A4. Программно-техническая архитектура: развёртывание
+skinparam defaultFontName Arial
+skinparam shadowing false
+
+node "Рабочее место проектировщика (×60)\nWindows 10/11, 16+ ГБ ОЗУ" as WS {
+  artifact "Autodesk Revit 2022–2026" as RV
+  artifact "Плагин BimVersions\n(%AppData%\\Autodesk\\Revit\\Addins)" as PL
+  RV -- PL
+}
+node "Файловый сервер организации\nsrv-bim-01 (существующий)" as SRV {
+  folder "Общая папка BIM-Версии\n(~2 ТБ/год копий RVT)" as SF
+  artifact "Резервное копирование\n(ежедневно, средствами сервера)" as BK
+  SF -- BK
+}
+cloud "ИИ-сервис (LLM API)\nвнешний, опционально" as LLM
+node "Рабочее место BIM-координатора" as WS2 {
+  artifact "Navisworks\n(экспорт XML-отчёта коллизий)" as NW
+  artifact "Плагин BimVersions" as PL2
+}
+node "Песочница разработки (harness агента)\nконтейнер Linux, сеть по allow-list" as SB {
+  artifact "ИИ-агент + инструменты:\nчтение/запись src/, сборка, тесты" as AG
+  artifact "MCP-заглушки" as MC
+}
+
+PL --> SF : SMB, домен организации
+PL2 --> SF : SMB
+NW ..> PL2 : файл XML
+PL ..> LLM : HTTPS 443\n(если включено)
+AG --> MC : stdio
+note bottom of SB
+  Нет доступа к общей папке и моделям
+  организации: только тестовые данные
+end note
+@enduml

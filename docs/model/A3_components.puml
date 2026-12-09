@@ -1,0 +1,45 @@
+@startuml A3_components
+title A3. Программная архитектура: компоненты решения
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam componentStyle rectangle
+
+package "Плагин Revit (одна поставка, две сборки:\n.NET Framework 4.8 для Revit 2022–2024, .NET 8 для 2025–2026)" {
+  component "BimVersions.Addin\n(команды, лента, окна WPF,\nподсветка на виде)" as ADDIN
+  component "BimVersions.Core\n(netstandard2.0, без Revit API)\nснимки, сравнение, правила,\nстатистика" as CORE #E8F1FB
+  component "BimVersions.Storage\n(общая папка: блокировка,\nатомарная запись, SHA-256)" as STORE
+  component "BimVersions.Documents\n(Excel R1–R7, извещение Word)" as DOCS
+  component "BimVersions.AI\n(сводка, поиск повторов,\nguard ответа, резервная сводка)" as AI #F3EBFA
+}
+component "Autodesk Revit API" as REVIT
+database "Общая папка\n\\\\srv-bim-01\\BIM-Версии" as FS
+cloud "ИИ-сервис (LLM API)\nопционально" as LLM
+package "Контур агентов (разработка и интеграции)" {
+  component "MCP-серверы (учебные заглушки):\nversions, tasks, reports, clashes" as MCP
+}
+
+ADDIN --> REVIT : чтение элементов,\nпереопределение графики
+ADDIN --> CORE
+ADDIN --> STORE
+ADDIN --> DOCS
+ADDIN --> AI
+CORE <-- AI : статистика изменений
+STORE --> FS
+DOCS --> FS
+AI ..> LLM : HTTPS, только агрегаты\n(без файлов и геометрии)
+MCP --> STORE : чтение
+MCP ..> CORE
+
+note bottom of CORE
+  Ядро не зависит от Revit:
+  тестируется без Revit,
+  именно его реализует агент
+  в прототипе (EARS-05, 06)
+end note
+note bottom of AI
+  Числа в тексте ИИ сверяются
+  со статистикой Core; при
+  расхождении или недоступности
+  LLM — шаблонная сводка
+end note
+@enduml

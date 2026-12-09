@@ -1,0 +1,45 @@
+@startuml A1_information
+title A1. Информационная архитектура: хранение данных в общей папке
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam folderBackgroundColor #F7F9FC
+skinparam fileBackgroundColor #FFFFFF
+skinparam noteBackgroundColor #FFF8E1
+
+folder "\\\\srv-bim-01\\BIM-Версии  (общая папка файлового сервера)" as ROOT {
+  folder "_config" as CFG {
+    file "projects.json\n(объекты, разделы, модели)" as F_PRJ
+    file "roles.json\n(имя Windows → роль)" as F_ROLES
+    file "rules.json\n(правила BIM-стандарта)" as F_RULES
+  }
+  folder "<Объект>/<Раздел>/<Модель>" as MOD {
+    folder "versions/0048  (только чтение)" as VER {
+      file "version.json\n(номер, автор, время,\nSHA-256, статус)" as F_VER
+      file "model.rvt\n(копия модели)" as F_RVT
+      file "elements.delta.json\n(изменившиеся состояния\nэлементов по UniqueId)" as F_EL
+      file "changes.json\n(добавлен / удалён / изменён)" as F_CH
+      file "check.json\n(протокол проверки)" as F_CHK
+      file "summary.json\n(сводка: статистика\n+ принятый текст ИИ)" as F_SUM
+    }
+  }
+  folder "<Объект>/_shared" as SH {
+    file "tasks.json\n(задания смежникам)" as F_TASK
+    file "clashes.json\n(коллизии из Navisworks)" as F_CL
+    file "releases.json\n(выпуски РД)" as F_REL
+    folder "notices/\n(извещения .docx)" as F_NOT
+    folder "reports/\n(отчёты R1–R7 .xlsx)" as F_REP
+  }
+  folder "_log" as LOG {
+    file "journal.jsonl\n(журнал действий)" as F_J
+    file "ai-decisions.jsonl\n(журнал решений агента)" as F_AI
+    file ".lock\n(блокировка записи)" as F_LOCK
+  }
+}
+
+legend bottom left
+  _config – CR-01, CR-02 (правит BIM-менеджер)
+  versions/NNNN – CR-03…CR-06; создаётся атомарно: временная папка → переименование (NFR-01, NFR-07)
+  _shared – CR-07, CR-08; запись только под .lock
+  _log – CR-08, NFR-09; только дописывание
+endlegend
+@enduml

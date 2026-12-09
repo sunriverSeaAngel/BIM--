@@ -1,0 +1,57 @@
+@startuml A2_functional
+title A2. Функциональная архитектура: подсистемы плагина «BIM-Версии»
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam rectangleBackgroundColor #FFFFFF
+skinparam packageBackgroundColor #F7F9FC
+
+package "1. Публикация и проверка\n(BP-01; UC-01, 02, 11)" as P1 {
+  rectangle "Публикация версии\nOR-01" as f1
+  rectangle "Извлечение элементов\nOR-02" as f2
+  rectangle "Проверка BIM-стандарта\nOR-03, OR-04" as f3
+}
+package "2. Изменения и история\n(BP-02, BP-07; UC-03, 04)" as P2 {
+  rectangle "Сравнение версий\nOR-05, OR-06\n«прототип этапа 2»" as f4 #E8F1FB
+  rectangle "Затронутые разделы\nOR-07" as f5
+  rectangle "История элемента\nOR-08" as f6
+}
+package "3. ИИ-сводка изменений\n(новое в этапе 2)" as P3 {
+  rectangle "Статистика и поиск\nповторяющихся действий\n(детерминированно)" as f7
+  rectangle "Текст сводки и\nрекомендации (ИИ)" as f8 #F3EBFA
+  rectangle "Подтверждение человеком\nи журнал решений" as f9
+}
+package "4. Координация\n(BP-03, BP-04; UC-05, 06, 07)" as P4 {
+  rectangle "Задания смежникам\nOR-09…11" as f10
+  rectangle "Коллизии Navisworks\nOR-12, OR-13" as f11
+}
+package "5. Выпуск и документы\n(BP-05, BP-06, BP-07; UC-08, 09, 10)" as P5 {
+  rectangle "Выпуск РД\nOR-14, OR-15" as f12
+  rectangle "Извещения (Word)\nOR-16, OR-17" as f13
+  rectangle "Архив\nOR-18" as f14
+}
+package "6. Отчёты и администрирование\n(UC-12, 13, 14)" as P6 {
+  rectangle "Отчёты R1–R7 (Excel)\nOR-19, OR-20" as f15
+  rectangle "Роли, настройки\nOR-21" as f16
+  rectangle "Окно уведомлений\nOR-22" as f17
+}
+
+f1 --> f2
+f2 --> f3
+f2 --> f4 : снимок элементов
+f4 --> f5
+f4 --> f6
+f4 --> f7 : список изменений
+f7 --> f8 : только агрегаты
+f8 --> f9 : черновик
+f7 --> f9 : шаблонная сводка\n(если ИИ недоступен)
+f4 --> f10 : изменения → задание
+f4 --> f11 : связь коллизий\nс изменениями
+f10 --> f12
+f11 --> f12
+f12 --> f13
+f12 --> f14
+f4 --> f15
+f9 --> f15 : принятая сводка
+f10 --> f17
+@enduml
