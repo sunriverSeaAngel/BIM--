@@ -1,0 +1,154 @@
+<!doctype html><html><head><meta charset="utf-8"><style>*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Inter","Segoe UI",Arial,sans-serif;font-size:12px;color:#1d2733;background:#dfe3e8;padding:16px}
+.win{width:1248px;height:800px;background:#f4f6f8;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(0,0,0,.18);position:relative}
+.title{background:#263341;color:#fff;height:30px;display:flex;align-items:center;padding:0 12px;font-size:11.5px}
+.title b{font-weight:700;margin-right:8px}.title span{color:#b8c2cd}
+.title .dots{margin-left:auto;display:flex;gap:6px}.title .dots i{width:9px;height:9px;border-radius:50%;background:#4b5866;display:block}
+.top{background:#fff;height:46px;border-bottom:1px solid #dde2e8;display:flex;align-items:center;padding:0 14px;gap:14px}
+.proj b{font-size:14px;display:block}.proj small{color:#6b7784;font-size:10.5px}
+.cmp{display:flex;align-items:center;gap:6px;border:1px solid #d6dce3;border-radius:5px;padding:4px 8px;background:#f8f9fb}
+.cmp .v{border:1px solid #d6dce3;background:#fff;border-radius:4px;padding:3px 7px}.cmp .v small{color:#6b7784}
+.search{margin-left:auto;width:240px;border:1px solid #d6dce3;border-radius:5px;padding:6px 10px;color:#9aa4ae;background:#fff}
+.btn{border:1px solid #cfd6de;border-radius:5px;padding:6px 12px;background:#fff;font-weight:600;font-size:11.5px;display:inline-block}
+.btn.pri{background:#2f5375;color:#fff;border-color:#2f5375}.btn.ok{background:#2e7d4f;color:#fff;border-color:#2e7d4f}.btn.no{color:#a83232}
+.main{flex:1;display:flex;min-height:0}
+.left{width:200px;border-right:1px solid #dde2e8;padding:12px 12px;background:#f4f6f8;overflow:hidden}
+.left h5{font-size:10.5px;color:#4c5865;margin:10px 0 6px;font-weight:600}
+.cb{display:flex;align-items:center;gap:6px;margin:5px 0}.cb i{width:12px;height:12px;border-radius:3px;background:#2f5375;display:inline-block}
+.cb .bar{width:3px;height:12px;border-radius:1px}.cb em{margin-left:auto;font-style:normal;color:#6b7784}
+.chip{display:inline-block;border:1px solid #b9c8d8;border-radius:10px;padding:2px 8px;margin:2px 2px 2px 0;font-size:10.5px;color:#2f4a63;background:#eef3f8}
+.center{flex:1;background:#fff;display:flex;flex-direction:column;min-width:0}
+.tabs{display:flex;gap:22px;padding:0 18px;border-bottom:1px solid #dde2e8;height:38px;align-items:flex-end}
+.tabs div{padding-bottom:10px;color:#4c5865;font-weight:500}.tabs .on{color:#1d2733;border-bottom:2px solid #2f5375;font-weight:600}
+.tabs .ai{color:#6a3fa0}.tabs .ai.on{border-color:#6a3fa0}
+.right{width:330px;border-left:1px solid #dde2e8;background:#fff;padding:14px 14px;display:flex;flex-direction:column}
+.right h3{font-size:15px;margin-bottom:2px}
+.status{height:24px;background:#f4f6f8;border-top:1px solid #dde2e8;display:flex;align-items:center;gap:22px;padding:0 14px;font-size:10.5px;color:#4c5865}
+.status .g{color:#2e7d4f}.status .r{margin-left:auto}
+.c-new{background:#2e7d4f}.c-chg{background:#c27c13}.c-del{background:#b3302f}.c-par{background:#5b4ba8}.c-par2{background:#8c7fd0}.c-par3{background:#bdb4e6}
+.card{border:1px solid #dde2e8;border-radius:6px;padding:12px 14px;background:#fff}
+.badge{display:inline-block;border-radius:10px;padding:2px 8px;font-size:10px;font-weight:600}
+.b-ai{background:#efe8f8;color:#6a3fa0}.b-ok{background:#e5f3ea;color:#2e7d4f}.b-warn{background:#fdf1dc;color:#9a5d00}.b-no{background:#f9e3e3;color:#a83232}.b-gray{background:#eceff2;color:#4c5865}
+.num{color:#2f5375;font-weight:700;border-bottom:1px dashed #2f5375}
+.muted{color:#6b7784}
+table.t{width:100%;border-collapse:collapse}
+table.t th{font-size:10.5px;color:#6b7784;text-align:left;font-weight:500;padding:7px 8px;border-bottom:1px solid #dde2e8}
+table.t td{padding:8px 8px;border-bottom:1px solid #eef1f4;vertical-align:top}
+.av{display:inline-flex;width:20px;height:20px;border-radius:50%;align-items:center;justify-content:center;font-size:8.5px;color:#fff;font-weight:700;margin-right:5px;vertical-align:middle}
+.overlay{position:absolute;inset:30px 0 0 0;background:rgba(30,40,52,.45)}
+.modal{position:absolute;left:150px;top:96px;width:948px;background:#fff;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.3);display:flex;flex-direction:column}
+.modal .hd{padding:18px 22px 12px;border-bottom:1px solid #e3e7ec}.modal .hd h2{font-size:17px}.modal .hd p{color:#6b7784;margin-top:3px}
+.modal .ft{padding:12px 22px;border-top:1px solid #e3e7ec;display:flex;align-items:center;gap:10px}
+.x{position:absolute;right:18px;top:16px;color:#6b7784;font-size:16px}
+.btn,.badge,.search,.av-n{white-space:nowrap}
+.search{overflow:hidden;text-overflow:ellipsis}
+</style></head><body>
+<div class="win">
+  <div class="title"><b>BIM-Версии</b><span>надстройка для Autodesk Revit 2025</span><div class="dots"><i></i><i></i><i></i></div></div>
+  <div class="top">
+    <div class="proj"><b>ЖК «Северный», корпус 2</b><small>AR_K2_Central.rvt, рабочий набор «Архитектура»</small></div>
+    <div class="cmp">Сравнить <span class="v">Версия 46 <small>4 окт, 18:10</small></span> → <span class="v">Версия 48 <small>сейчас</small></span></div>
+    <div class="search">🔍 ID элемента, параметр или участник</div>
+    <span class="btn">Экспорт отчёта</span>
+  </div>
+  <div class="main">
+    <div class="left">
+      <h5>Тип события</h5>
+      <div class="cb"><i></i><span class="bar c-new"></span>Созданы<em>24</em></div>
+      <div class="cb"><i></i><span class="bar c-chg"></span>Изменены<em>61</em></div>
+      <div class="cb"><i></i><span class="bar c-del"></span>Удалены<em>7</em></div>
+      <div class="cb"><i></i><span class="bar c-par"></span>Параметры заполнены<em>112</em></div>
+      <div class="cb"><i></i><span class="bar c-par2"></span>Параметры добавлены<em>3</em></div>
+      <div class="cb"><i></i><span class="bar c-par3"></span>Параметры удалены<em>1</em></div>
+      <h5>Вид изменения</h5>
+      <span class="chip">Типоразмер</span><span class="chip">Семейство</span><span class="chip">Перемещение</span><span class="chip">Поворот</span><span class="chip">Высота</span><span class="chip">Геометрия</span>
+      <h5>Участники</h5>
+      <div class="cb"><i></i><span class="av" style="background:#4a6f9a">ПИ</span>Петров И. В.<em>38</em></div>
+      <div class="cb"><i></i><span class="av" style="background:#9a4a72">СЕ</span>Сидорова Е. А.<em>29</em></div>
+      <div class="cb"><i></i><span class="av" style="background:#5a7a3a">АР</span>Ахмедов Р. Ш.<em>131</em></div>
+      <div class="cb"><i style="background:#fff;border:1px solid #b5bec8"></i><span class="av" style="background:#8a7a5a">КМ</span>Ким М. О.<em>0</em></div>
+      <h5>Категории</h5>
+      <span class="chip">Окна</span><span class="chip">Двери</span><span class="chip">Стены</span><span class="chip">Колонны</span><span class="chip">Перекрытия</span><span class="chip">Помещения</span>
+      <h5>Период</h5>
+      <div class="cmp" style="background:#fff">04.10.2026 &nbsp;—&nbsp; 05.10.2026</div></div>
+    <div class="center"><div class="tabs"><div class="">Журнал событий</div><div class="">По элементам</div><div class="">По параметрам</div><div class="">Статистика</div><div class="on ai">Сводка ИИ</div><div class="ai">Журнал решений ИИ</div></div>
+<div style="padding:14px 18px;overflow:hidden;display:flex;flex-direction:column;gap:10px;flex:1">
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:nowrap">
+    <span class="badge b-ai">✦ Предложено ИИ · черновик</span>
+    <span class="badge b-ok">✓ 14 из 14 чисел совпадают со статистикой</span>
+    <span class="muted" style="margin-left:auto;white-space:nowrap">16:49 · за 6 с</span>
+  </div>
+  <div class="card">
+    <div style="font-weight:600;font-size:13px;margin-bottom:6px">Кратко</div>
+    <div style="line-height:1.6">За три синхронизации (версии 46 → 48) в модели АР <span class="num">создано 24</span>, <span class="num">изменено 61</span> и <span class="num">удалено 7</span> элементов, у <span class="num">112</span> элементов заполнены параметры.
+    Больше всего событий у участника <b>Ахмедов Р. Ш.</b> – <span class="num">131</span>, почти все – заполнение параметров вручную.
+    Геометрию меняли в основном окна и двери на уровнях 1–2: <span class="num">31</span> перемещение и <span class="num">9</span> замен типоразмера.</div>
+  </div>
+  <div class="card">
+    <div style="font-weight:600;font-size:13px;margin-bottom:6px">Что важно смежникам</div>
+    <div style="line-height:1.7">
+      <span class="badge b-gray">КР</span> Колонна К-4 перемещена на <span class="num">250 мм</span> по X и повёрнута на 90° – проверить армирование и опирание.<br>
+      <span class="badge b-gray">ОВ</span> Окно ОК-2 на оси Б/4 удалено – проверить отопительный прибор под окном.<br>
+      <span class="badge b-gray">КР</span> Стена наружная 640 смещена на <span class="num">370 мм</span> – проверить консоль перекрытия.
+    </div>
+  </div>
+  <div class="card" style="padding:10px 0 4px">
+    <div style="font-weight:600;font-size:13px;margin:0 14px 4px">Повторяющиеся действия – где ускорить работу плагином</div>
+    <table class="t">
+      <tr><th style="padding-left:14px">Действие (найдено ядром)</th><th>Сколько</th><th>Кто</th><th>Предложение ИИ</th><th>Экономия</th><th></th></tr>
+      <tr><td style="padding-left:14px">Заполнение ADSK_Марка у окон по типоразмеру</td><td><b>64</b> за 14 дн.</td><td>3 участника</td><td>Плагин: марка из типоразмера автоматически</td><td>~1,2 ч/нед</td><td><span class="btn" style="padding:3px 8px">Рассмотреть</span></td></tr>
+      <tr><td style="padding-left:14px">Ввод «Предел огнестойкости» у дверей вручную</td><td><b>46</b></td><td>2 участника</td><td>Правило в BIM-стандарте и автозаполнение по семейству</td><td>~0,7 ч/нед</td><td><span class="btn" style="padding:3px 8px">Рассмотреть</span></td></tr>
+      <tr><td style="padding-left:14px">Замена семейства окна по одному элементу</td><td><b>9</b></td><td>1 участник</td><td>Пакетная замена семейств по фильтру</td><td>~0,3 ч/нед</td><td><span class="btn" style="padding:3px 8px">Рассмотреть</span></td></tr>
+    </table>
+  </div>
+  <div style="margin-top:auto;display:flex;gap:8px;align-items:center">
+    <span class="muted">Пока сводка не принята, она не сохраняется в версию и отчёты.</span>
+    <span class="btn no" style="margin-left:auto">Отклонить</span><span class="btn">Править текст</span><span class="btn pri">Принять сводку</span>
+  </div>
+</div></div>
+    <div class="right">
+<h3>Основа сводки</h3><div class="muted" style="margin-bottom:12px">Статистика ядра, без ИИ</div>
+<table class="t">
+<tr><td><span class="cb"><span class="bar c-new"></span>Созданы</span></td><td style="text-align:right"><b>24</b></td></tr>
+<tr><td><span class="cb"><span class="bar c-chg"></span>Изменены</span></td><td style="text-align:right"><b>61</b></td></tr>
+<tr><td><span class="cb"><span class="bar c-del"></span>Удалены</span></td><td style="text-align:right"><b>7</b></td></tr>
+<tr><td><span class="cb"><span class="bar c-par"></span>Параметры заполнены</span></td><td style="text-align:right"><b>112</b></td></tr>
+<tr><td>Шаблонов повтора найдено</td><td style="text-align:right"><b>3</b></td></tr>
+</table>
+<div style="font-weight:600;margin:16px 0 6px">Что отправлено в ИИ</div>
+<div style="line-height:1.6">✓ число событий по видам и категориям<br>✓ параметры и шаблоны повторов<br>✓ роли участников (без ФИО в запросе)</div>
+<div style="font-weight:600;margin:12px 0 6px">Что не отправлялось</div>
+<div class="muted" style="line-height:1.6">✕ файлы и геометрия модели<br>✕ имена файлов и проектов<br>✕ текстовые значения параметров</div>
+<div class="card" style="margin-top:14px;background:#f8f9fb">Каждое число в тексте ведёт на события в журнале: нажмите на него, чтобы проверить.</div>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:8px">
+<span class="btn" style="text-align:center">Показать сводку без ИИ</span>
+<span class="btn" style="text-align:center">Открыть журнал решений ИИ</span></div></div>
+  </div>
+  <div class="status"><span class="g">● Отслеживание включено</span><span>Последняя синхронизация: 16:48</span><span>Версий в хранилище: 48</span><span class="r">ИИ-сводка: включена · внешний сервис · только агрегаты</span></div>
+  <div class="overlay"></div>
+<div class="modal">
+  <span class="x">✕</span>
+  <div class="hd"><span class="badge b-ai">✦ Агент предлагает – вы решаете</span><h2 style="margin-top:6px">Рекомендация: плагин «Марка из типоразмера»</h2><p>Ничего в модели не изменится. После подтверждения рекомендация попадёт в список идей автоматизации BIM-менеджера и в отчёт R2.</p></div>
+  <div style="display:flex">
+    <div style="flex:1.25;padding:16px 22px;border-right:1px solid #e3e7ec;line-height:1.6">
+      <div style="font-weight:600;margin-bottom:4px">Что предлагает ИИ</div>
+      <div class="card" style="background:#faf7fd;border-color:#e2d6f1">За 14 дней марку ADSK_Марка у окон вручную заполняли <span class="num">64</span> раза три участника. Значение однозначно следует из типоразмера (совпадение 64 из 64). Предлагаю плагин, который заполняет марку автоматически при смене типоразмера. Ожидаемая экономия – около 1,2 ч в неделю.</div>
+      <div style="font-weight:600;margin:12px 0 4px">Как это проверено</div>
+      <div>✓ Число 64 совпадает со статистикой ядра<br>✓ Шаблон повтора P-03 найден ядром, а не ИИ: «параметр = функция(типоразмер)», 64 из 64<br>✓ Экономия посчитана по формуле: 64 события × ~45 с ÷ 2 недели</div>
+      <div style="margin-top:8px"><span class="btn" style="padding:4px 10px">Открыть 64 события в журнале</span> <span class="btn" style="padding:4px 10px">Выбрать 18 окон в модели</span></div>
+    </div>
+    <div style="flex:1;padding:16px 22px;line-height:1.6">
+      <div style="font-weight:600;margin-bottom:6px">Ваше решение</div>
+      <div class="cb"><span style="width:12px;height:12px;border-radius:50%;border:4px solid #2f5375;display:inline-block"></span>Принять как есть</div>
+      <div class="cb"><span style="width:12px;height:12px;border-radius:50%;border:1px solid #9aa4ae;display:inline-block"></span>Принять с правкой</div>
+      <div class="cb"><span style="width:12px;height:12px;border-radius:50%;border:1px solid #9aa4ae;display:inline-block"></span>Отклонить</div>
+      <div style="font-weight:600;margin:12px 0 4px">Кому передать</div>
+      <div class="cmp" style="background:#fff"><span class="av" style="background:#8a7a5a">КМ</span> Ким М. О. – BIM-менеджер ▾</div>
+      <div style="font-weight:600;margin:12px 0 4px">Комментарий</div>
+      <div class="cmp" style="background:#fff;height:62px;align-items:flex-start;color:#6b7784">Добавить в план плагинов на январь.</div>
+    </div>
+  </div>
+  <div class="ft"><span class="muted">Решение будет записано в журнал решений ИИ от имени <b style="color:#1d2733">Ахмедов Р. Ш.</b> (BIM-координатор)</span>
+  <span class="btn" style="margin-left:auto">Отмена</span><span class="btn pri">Подтвердить решение</span></div>
+</div>
+</div></body></html>
