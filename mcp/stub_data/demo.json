@@ -1,0 +1,33 @@
+{
+  "projects": [
+    {"id": "SEV-K2", "name": "ЖК «Северный», корпус 2", "models": [
+      {"id": "AR_K2", "discipline": "АР", "file": "AR_K2_Central.rvt"},
+      {"id": "KR_K2", "discipline": "КР", "file": "KR_K2_Central.rvt"},
+      {"id": "OV_K2", "discipline": "ОВ", "file": "OV_K2_Central.rvt"}]}
+  ],
+  "versions": {
+    "AR_K2": [
+      {"number": 46, "published": "2026-10-04T18:10", "author_role": "АМ", "status": "Опубликована"},
+      {"number": 47, "published": "2026-10-05T15:20", "author_role": "АМ", "status": "Опубликована"},
+      {"number": 48, "published": "2026-10-05T16:48", "author_role": "АМ", "status": "Опубликована"}]
+  },
+  "stats": {"AR_K2:46-48": {"created": 24, "modified": 61, "deleted": 7, "params_filled": 112, "params_added": 3, "params_removed": 1,
+    "patterns": [
+      {"id": "P-03", "kind": "параметр = функция(типоразмер)", "parameter": "ADSK_Марка", "category": "Окна", "count": 64, "participants": 3},
+      {"id": "P-05", "kind": "ручной ввод одного значения", "parameter": "Предел огнестойкости", "category": "Двери", "count": 46, "participants": 2},
+      {"id": "P-07", "kind": "замена семейства по одному элементу", "parameter": null, "category": "Окна", "count": 9, "participants": 1}]}},
+  "changes": {"AR_K2:46-48": [
+    {"unique_id": "e3f1-412337", "name": "Окно ОК-3", "category": "Окна", "kind": "изменён", "attrs": ["Типоразмер"], "version": 48},
+    {"unique_id": "e3f1-412402", "name": "Окно ОК-7", "category": "Окна", "kind": "изменён", "attrs": ["Семейство", "Типоразмер"], "version": 48},
+    {"unique_id": "e3f1-401220", "name": "Колонна К-4", "category": "Колонны", "kind": "изменён", "attrs": ["Перемещение", "Поворот"], "version": 48},
+    {"unique_id": "e3f1-398115", "name": "Стена наружная 640", "category": "Стены", "kind": "изменён", "attrs": ["Перемещение"], "version": 48},
+    {"unique_id": "e3f1-405871", "name": "Дверь Д-12", "category": "Двери", "kind": "изменён", "attrs": ["Высота", "Предел огнестойкости"], "version": 48},
+    {"unique_id": "e3f1-415008", "name": "Перегородка ГКЛ 100", "category": "Стены", "kind": "добавлен", "attrs": [], "version": 47},
+    {"unique_id": "e3f1-410951", "name": "Окно ОК-2", "category": "Окна", "kind": "удалён", "attrs": [], "version": 47}]},
+  "tasks": [
+    {"id": "Z-031", "to": "КР", "about": ["e3f1-401220"], "text": "Колонна К-4 перемещена и повёрнута – проверить армирование", "due": "2026-10-09", "status": "В работе"}],
+  "history": {"e3f1-405871": [
+    {"version": 41, "kind": "добавлен", "attrs": []},
+    {"version": 46, "kind": "изменён", "attrs": ["Предел огнестойкости"]},
+    {"version": 48, "kind": "изменён", "attrs": ["Высота"]}]}
+}

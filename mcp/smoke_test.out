@@ -1,0 +1,16 @@
+
+== versions_server.py: инструменты: ['list_projects', 'list_versions', 'get_change_stats', 'get_changes', 'get_element_history']
+  list_projects({}) -> { "id": "SEV-K2", "name": "ЖК «Северный», корпус 2", "models": [ "AR_K2", "KR_K2", "OV_K2" ] }
+  get_change_stats({"model_id": "AR_K2", "from_version": 46, "to_version": 48}) -> { "created": 24, "modified": 61, "deleted": 7, "params_filled": 112, "params_added": 3, "params_removed": 1, "patterns": [ { "id": "P-03", "kind": "параметр = ф
+  get_changes({"model_id": "AR_K2", "from_version": 46, "to_version": 48, "kind": "у) -> { "unique_id": "e3f1-410951", "name": "Окно ОК-2", "category": "Окна", "kind": "удалён", "attrs": [], "version": 47 }
+  get_changes({"model_id": "НЕТ", "from_version": 1, "to_version": 2}) -> ОШИБКА Error executing tool get_changes
+
+== tasks_server.py: инструменты: ['list_tasks', 'propose_task_draft']
+  propose_task_draft({"to_discipline": "ОВ", "element_ids": ["e3f1-410951"], "text": "Удале) -> { "id": "DRAFT-001", "to": "ОВ", "about": [ "e3f1-410951" ], "text": "Удалено окно ОК-2 – проверить прибор", "due": "2026-10-09", "status": "Предложено (ожидает
+  propose_task_draft({"to_discipline": "XX", "element_ids": ["e"], "text": "t", "due": "d"}) -> ОШИБКА Error executing tool propose_task_draft
+
+== reports_server.py: инструменты: ['list_reports', 'request_report']
+  request_report({"code": "R4", "date_from": "2026-10-01", "date_to": "2026-10-31"}) -> { "code": "R4", "title": "Задания смежникам со статусом и просрочкой", "status": "в очереди (заглушка)", "path": "<Объект>/_shared/reports/R4_2026-10-01_2026-10
+
+== clashes_server.py: инструменты: ['classify_clashes']
+  classify_clashes({"xml_text": "<exchange><clash name=\"C-001\"><element uid=\"e3f1-3981) -> { "clash": "C-001", "elements": [ "e3f1-398115", "kr-77" ], "unagreed_change": true } { "clash": "C-002", "elements": [ "e3f1-401220", "kr-12" ], "unagreed_chan

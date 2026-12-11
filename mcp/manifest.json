@@ -1,0 +1,61 @@
+{
+  "name": "bim-versions-mcp",
+  "description": "Точки подключения ИИ-агентов к ИУС «BIM-Версии». Учебные заглушки на демо-данных.",
+  "version": "0.1.0",
+  "protocol": "Model Context Protocol, транспорт stdio",
+  "policy": {
+    "default_access": "deny",
+    "model_files": "никогда не отдаются",
+    "geometry": "никогда не отдаётся",
+    "parameter_text_values": "никогда не отдаются",
+    "write_to_model": "запрещено: инструментов записи в модель нет",
+    "human_approval": "любое действие с последствиями – только черновик; утверждает человек в плагине",
+    "audit": "каждый вызов дописывается в logs/tool-calls.jsonl (хэш аргументов, без значений)"
+  },
+  "servers": [
+    {
+      "name": "bim-versions",
+      "command": "python3 servers/versions_server.py",
+      "data_class": "агрегаты и идентификаторы элементов",
+      "tools": [
+        {"name": "list_projects", "access": "read", "approval": "none", "ears": ["EARS-21"]},
+        {"name": "list_versions", "access": "read", "approval": "none", "ears": ["EARS-01"]},
+        {"name": "get_change_stats", "access": "read", "approval": "none", "ears": ["EARS-19", "EARS-27"]},
+        {"name": "get_changes", "access": "read", "approval": "none", "limits": "до 500 записей", "ears": ["EARS-05"]},
+        {"name": "get_element_history", "access": "read", "approval": "none", "ears": ["EARS-09"]}
+      ]
+    },
+    {
+      "name": "bim-tasks",
+      "command": "python3 servers/tasks_server.py",
+      "data_class": "задания смежникам",
+      "tools": [
+        {"name": "list_tasks", "access": "read", "approval": "none", "ears": ["EARS-11"]},
+        {"name": "propose_task_draft", "access": "propose", "approval": "human_in_plugin", "limits": "1–200 элементов, текст ≤1000 символов", "ears": ["EARS-10", "EARS-30"]}
+      ]
+    },
+    {
+      "name": "bim-reports",
+      "command": "python3 servers/reports_server.py",
+      "data_class": "метаданные отчётов",
+      "tools": [
+        {"name": "list_reports", "access": "read", "approval": "none", "ears": ["EARS-19"]},
+        {"name": "request_report", "access": "propose", "approval": "none", "note": "файл формирует плагин", "ears": ["EARS-19"]}
+      ]
+    },
+    {
+      "name": "bim-clashes",
+      "command": "python3 servers/clashes_server.py",
+      "data_class": "идентификаторы элементов коллизий",
+      "tools": [
+        {"name": "classify_clashes", "access": "read", "approval": "none", "limits": "XML ≤2 МБ, без DTD и сущностей", "ears": ["EARS-13"]}
+      ]
+    }
+  ],
+  "clients": [
+    {"name": "ИИ-сводка в плагине", "servers": ["bim-versions"], "note": "только get_change_stats"},
+    {"name": "Агент разработки в harness", "servers": ["bim-versions"], "note": "только демо-данные"},
+    {"name": "Ассистент BIM-менеджера (настольный ИИ-клиент)", "servers": ["bim-versions", "bim-tasks", "bim-reports"]},
+    {"name": "Агент координации (перспектива)", "servers": ["bim-versions", "bim-tasks", "bim-clashes"]}
+  ]
+}

@@ -1,0 +1,54 @@
+@startuml A5_mcp
+title A5. Подключение агентов к ИУС: без MCP (N×M) и через MCP (N+M)
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam componentStyle rectangle
+left to right direction
+
+package "Без MCP: 4 × 4 = 16 адаптеров" as P1 {
+  component "ИИ-сводка\nв плагине" as a1
+  component "Агент\nразработки" as a2
+  component "Ассистент\nBIM-менеджера" as a3
+  component "Агент\nкоординации" as a4
+  database "Версии и\nизменения" as s1
+  database "Задания" as s2
+  database "Отчёты" as s3
+  database "Коллизии\nNavisworks" as s4
+  a1 --> s1
+  a1 --> s2
+  a1 --> s3
+  a1 --> s4
+  a2 --> s1
+  a2 --> s2
+  a2 --> s3
+  a2 --> s4
+  a3 --> s1
+  a3 --> s2
+  a3 --> s3
+  a3 --> s4
+  a4 --> s1
+  a4 --> s2
+  a4 --> s3
+  a4 --> s4
+}
+
+package "Через MCP: 4 + 4 = 8 реализаций" as P2 {
+  component "ИИ-сводка\nв плагине" as b1
+  component "Агент\nразработки" as b2
+  component "Ассистент\nBIM-менеджера" as b3
+  component "Агент\nкоординации" as b4
+  interface "MCP" as M
+  component "bim-versions" as m1
+  component "bim-tasks" as m2
+  component "bim-reports" as m3
+  component "bim-clashes" as m4
+  b1 --> M
+  b2 --> M
+  b3 --> M
+  b4 --> M
+  M --> m1
+  M --> m2
+  M --> m3
+  M --> m4
+}
+@enduml

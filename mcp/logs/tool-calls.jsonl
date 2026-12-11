@@ -1,0 +1,6 @@
+{"ts": "2026-12-12T23:44:26", "server": "bim-versions", "tool": "list_projects", "args_sha256": "44136fa355b3678a", "args_keys": [], "caller": "smoke_test", "result": "1 объект(ов)"}
+{"ts": "2026-12-12T23:44:27", "server": "bim-versions", "tool": "get_change_stats", "args_sha256": "c1faa331fcaf487e", "args_keys": ["from", "model_id", "to"], "caller": "smoke_test", "result": "ok"}
+{"ts": "2026-12-12T23:44:27", "server": "bim-versions", "tool": "get_changes", "args_sha256": "40d6ee221365842b", "args_keys": ["kind", "limit", "model_id"], "caller": "smoke_test", "result": "1 изм."}
+{"ts": "2026-12-12T23:44:27", "server": "bim-tasks", "tool": "propose_task_draft", "args_sha256": "02992eeb1a590117", "args_keys": ["due", "n_elements", "to"], "caller": "smoke_test", "result": "DRAFT-001"}
+{"ts": "2026-12-12T23:44:28", "server": "bim-reports", "tool": "request_report", "args_sha256": "467c5e272c55ea85", "args_keys": ["code", "from", "to"], "caller": "smoke_test", "result": "<Объект>/_shared/reports/R4_2026-10-01_2026-10-31.xlsx"}
+{"ts": "2026-12-12T23:44:29", "server": "bim-clashes", "tool": "classify_clashes", "args_sha256": "5dabddb5eea0a500", "args_keys": ["model_id", "n"], "caller": "smoke_test", "result": "1 из 3 помечено"}
