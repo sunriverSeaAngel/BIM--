@@ -1,0 +1,13 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {"matcher": "Write|Edit|Bash", "hooks": [{"type": "command", "command": "python3 harness/guard.py"}]}
+    ],
+    "PostToolUse": [
+      {"matcher": "Write|Edit|Bash", "hooks": [{"type": "command", "command": "python3 harness/log_call.py"}]}
+    ]
+  },
+  "permissions": {
+    "deny": ["WebFetch", "WebSearch", "Bash(curl:*)", "Bash(git push:*)"]
+  }
+}

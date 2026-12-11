@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Обёртка harness для сессии без встроенных хуков: каждое действие агента идёт через guard → выполнение → журнал.
+
+  harness/h put <файл-черновик> <путь-в-репозитории> "<заметка>"   – записать файл (Write)
+  harness/h run "<команда>" "<заметка>"                              – выполнить команду (Bash)
+  harness/h gate HG-N "<решение человека>"                           – отметить human-gate в журнале
+"""
+import json, os, pathlib, subprocess, sys, shutil
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+GUARD, LOG = ROOT / 'harness' / 'guard.py', ROOT / 'harness' / 'log_call.py'
+
+
+def hook(script, ev):
+    return subprocess.run([sys.executable, str(script)], input=json.dumps(ev, ensure_ascii=False),
+                          capture_output=True, text=True)
+
+
+def main():
+    act = sys.argv[1]
+    if act == 'put':
+        src, dst = pathlib.Path(sys.argv[2]), sys.argv[3]
+        note = sys.argv[4] if len(sys.argv) > 4 else ''
+        content = src.read_text(encoding='utf-8')
+        ev = {'tool_name': 'Write', 'tool_input': {'file_path': dst, 'content': content}, 'note': note}
+        g = hook(GUARD, ev)
+        if g.returncode != 0:
+            hook(LOG, {**ev, 'decision': 'blocked', 'tool_response': g.stderr.strip()})
+            print(g.stderr.strip()); sys.exit(2)
+        out = ROOT / dst
+        out.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, out)
+        hook(LOG, {**ev, 'tool_response': f'записано {len(content.encode())} Б'})
+        print(f'OK записано {dst}')
+    elif act == 'run':
+        cmd = sys.argv[2]
+        note = sys.argv[3] if len(sys.argv) > 3 else ''
+        ev = {'tool_name': 'Bash', 'tool_input': {'command': cmd}, 'note': note}
+        g = hook(GUARD, ev)
+        if g.returncode != 0:
+            hook(LOG, {**ev, 'decision': 'blocked', 'tool_response': g.stderr.strip()})
+            print(g.stderr.strip()); sys.exit(2)
+        p = subprocess.run(cmd, shell=True, cwd=ROOT, capture_output=True, text=True,
+                           env={**os.environ, 'LANG': 'C.UTF-8'})
+        out = (p.stdout + p.stderr).strip()
+        hook(LOG, {**ev, 'exit_code': p.returncode, 'tool_response': out[-200:]})
+        print(out); sys.exit(p.returncode)
+    elif act == 'gate':
+        hook(LOG, {'tool_name': 'HumanGate', 'gate': sys.argv[2], 'tool_input': {'command': sys.argv[3]},
+                   'decision': 'human', 'tool_response': sys.argv[3]})
+        print(f'OK {sys.argv[2]} записан')
+
+
+if __name__ == '__main__':
+    main()

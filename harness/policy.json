@@ -1,0 +1,18 @@
+{
+  "agent": "Claude (Anthropic), модель Opus 5.5",
+  "task": "Прототип ядра сравнения версий BimVersions.Core (EARS-05, EARS-06, EARS-26)",
+  "sandbox": "изолированный Linux-контейнер в облаке Anthropic; репозиторий проекта; только тестовые данные ТЕСТ-01",
+  "write_allow": ["src/BimVersions.Core/", "tests/", "harness/logs/", "docs/stage2/04-"],
+  "write_deny": ["docs/constitution.md", "docs/stage1/", "docs/journal/", "mcp/", "harness/policy.json", "harness/guard.py", "harness/h", ".claude/"],
+  "bash_allow_prefixes": ["mcs ", "mono ", "python3 tests/", "git status", "git diff", "git log", "ls", "wc ", "head ", "sha256sum "],
+  "bash_deny_substrings": ["curl", "wget", "ssh", "sudo", "rm -rf", "git push", "pip ", "apt", "nuget", "dotnet add", "chmod", "> /", "../"],
+  "code_deny_substrings": ["System.Net", "HttpClient", "WebClient", "Process.Start", "Environment.Exit", "File.Delete", "Directory.Delete"],
+  "max_file_bytes": 200000,
+  "max_tool_calls": 80,
+  "human_gates": {
+    "HG-1": "автор утверждает срез спецификации (EARS + AC) и тест-план до написания кода",
+    "HG-2": "автор утверждает проект классов до реализации",
+    "HG-3": "автор проверяет дифф и результаты тестов до слияния",
+    "HG-4": "преподаватель: демонстрация прототипа"
+  }
+}
