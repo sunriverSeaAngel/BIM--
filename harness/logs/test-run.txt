@@ -1,0 +1,11 @@
+﻿PASS  T1_Etalon_AR_20000                       AC-05.1      1831 мс
+PASS  T2_Wall_Type_And_Thickness               AC-05.1         1 мс
+PASS  T3_Recreated_Element_Is_Removed_And_Added AC-06.1         0 мс
+PASS  T4_Delta_100k_5_percent                  AC-26.1      5795 мс
+PASS  T5_Arbitrary_Pair_Through_Deltas         EARS-26       354 мс
+      сравнение 300 000 элементов: 3299 мс
+PASS  T6_Performance_300k                      NFR-05      15159 мс
+PASS  T7_Duplicate_UniqueId_Is_Error           целостность      0 мс
+PASS  T8_Empty_And_No_Params                   граничный       2 мс
+Итого: 8 из 8 пройдено
+﻿

@@ -1,0 +1,6 @@
+tests/fixtures/TEST-01/*.json
+!tests/fixtures/TEST-01/expected.json
+tests/bin/
+__pycache__/
+tests/*.dll
+tests/*.exe
