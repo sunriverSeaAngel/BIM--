@@ -97,7 +97,7 @@ namespace BimVersions.Addin
 
     public static class Analysis
     {
-        public static readonly string[] ChangeTags = { "Типоразмер", "Семейство", "Перемещение", "Высота", "Геометрия", "Параметры" };
+        public static readonly string[] ChangeTags = { "Типоразмер", "Семейство", "Перемещение", "Поворот", "Высота", "Геометрия", "Параметры" };
 
         public static string KindName(EventKind k)
         {
@@ -160,6 +160,11 @@ namespace BimVersions.Addin
                     {
                         string p = attr.Substring(9);
                         string ov = Get(a, p), nv = Get(b, p);
+                        if (p == "Поворот")
+                        {
+                            Ensure(ref mod, make, EventKind.Modified).Parts.Add(new Part { Tag = "Поворот", Old = ov, New = nv });
+                            continue;
+                        }
                         bool hadKey = a.Parameters != null && a.Parameters.ContainsKey(p);
                         bool hasKey = b.Parameters != null && b.Parameters.ContainsKey(p);
                         if (!hadKey && hasKey) Ensure(ref added, make, EventKind.ParamAdded).Parts.Add(new Part { Tag = p, New = nv });
@@ -176,7 +181,7 @@ namespace BimVersions.Addin
                 if (mod != null)
                 {
                     foreach (var part in mod.Parts)
-                        if ((part.Tag == "Типоразмер" || part.Tag == "Семейство" || part.Tag == "Перемещение" || part.Tag == "Высота" || part.Tag == "Геометрия") && !mod.Tags.Contains(part.Tag))
+                        if (ChangeTags.Contains(part.Tag) && part.Tag != "Параметры" && !mod.Tags.Contains(part.Tag))
                             mod.Tags.Add(part.Tag);
                     cmp.Events.Add(mod);
                 }
@@ -305,7 +310,7 @@ namespace BimVersions.Addin
         {
             var res = new List<Tuple<string, string, double>>();
             if (s.Elements.Count == 0) return res;
-            var keys = s.Elements.Where(e => e.Parameters != null).SelectMany(e => e.Parameters.Keys.Select(k => new { k, e.Category }))
+            var keys = s.Elements.Where(e => e.Parameters != null).SelectMany(e => e.Parameters.Keys.Where(k => !Service(k)).Select(k => new { k, e.Category }))
                 .GroupBy(x => x.k).Select(g => new { Name = g.Key, Cats = g.Select(x => x.Category).Distinct().ToList(), N = g.Count() })
                 .Where(x => x.N >= 2).OrderByDescending(x => x.N).Take(40).ToList();
             foreach (var k in keys)
@@ -316,6 +321,12 @@ namespace BimVersions.Addin
             }
             // Показываем самые «проблемные» и самые заполненные вперемешку не нужно: сортируем по заполненности.
             return res.OrderByDescending(t => t.Item3).Take(top).ToList();
+        }
+
+        static bool Service(string name)
+        {
+            string n = name.ToLowerInvariant();
+            return n.Contains("ifc") || n.StartsWith("стадия") || n.StartsWith("phase") || n == "поворот" || n.Contains("типоразмер");
         }
 
         /// <summary>Шаблонная сводка (резервный режим M4, EARS-29). Числа берутся только из статистики ядра.</summary>

@@ -8,6 +8,12 @@ using Autodesk.Revit.Attributes;
 using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
 using BimVersions.Addin.Ui;
+using Rectangle = System.Drawing.Rectangle;
+using Font = System.Drawing.Font;
+using FontStyle = System.Drawing.FontStyle;
+using Bitmap = System.Drawing.Bitmap;
+using Graphics = System.Drawing.Graphics;
+using Application = System.Windows.Forms.Application;
 
 namespace BimVersions.Addin.Revit
 {

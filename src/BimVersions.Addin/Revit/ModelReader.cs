@@ -22,6 +22,8 @@ namespace BimVersions.Addin.Revit
                 if (e is View) continue;
                 BoundingBoxXYZ bb = e.get_BoundingBox(null);
                 if (bb == null) continue;   // служебные элементы шаблона без геометрии
+                if (Math.Abs(bb.Max.X - bb.Min.X) < 1e-6 && Math.Abs(bb.Max.Y - bb.Min.Y) < 1e-6 && Math.Abs(bb.Max.Z - bb.Min.Z) < 1e-6)
+                    continue;               // точки съёмки, базовые точки и т. п.
                 string family = null, type = null;
                 ElementId typeId = e.GetTypeId();
                 if (typeId != null && typeId != ElementId.InvalidElementId)
@@ -36,6 +38,8 @@ namespace BimVersions.Addin.Revit
                     var lv = doc.GetElement(lid);
                     if (lv != null) level = lv.Name;
                 }
+                var pars = ReadParams(e);
+                string geom = Geom(e, bb, pars);
                 list.Add(new ElementState
                 {
                     UniqueId = e.UniqueId,
@@ -45,8 +49,8 @@ namespace BimVersions.Addin.Revit
                     Name = Title(cat.Name, e.Name, type),
                     ElementId = e.Id.ToString(),
                     Level = level,
-                    Parameters = ReadParams(e),
-                    GeometryHash = Geom(bb),
+                    Parameters = pars,
+                    GeometryHash = geom,
                 });
             }
             return list;
@@ -58,12 +62,20 @@ namespace BimVersions.Addin.Revit
             return string.IsNullOrEmpty(name) ? cat : name;
         }
 
+        static readonly HashSet<BuiltInParameter> Skip = new HashSet<BuiltInParameter>
+        {
+            BuiltInParameter.ELEM_FAMILY_AND_TYPE_PARAM, BuiltInParameter.ELEM_TYPE_PARAM,
+            BuiltInParameter.ELEM_FAMILY_PARAM, BuiltInParameter.SYMBOL_ID_PARAM,
+        };
+
         static Dictionary<string, string> ReadParams(Element e)
         {
             var d = new Dictionary<string, string>(StringComparer.Ordinal);
             foreach (Parameter p in e.Parameters)
             {
                 if (p == null || p.Definition == null || p.IsReadOnly) continue;
+                var idef = p.Definition as InternalDefinition;
+                if (idef != null && Skip.Contains(idef.BuiltInParameter)) continue;   // дублируют типоразмер
                 string v = p.StorageType == StorageType.String ? p.AsString() : (p.HasValue ? p.AsValueString() : null);
                 string name = p.Definition.Name;
                 string key = name;
@@ -73,8 +85,30 @@ namespace BimVersions.Addin.Revit
             return d;
         }
 
-        static string Geom(BoundingBoxXYZ bb)
+        /// <summary>
+        /// Положение элемента: для линейных (стены, балки) – линия расположения, для точечных (двери, колонны) – точка
+        /// вставки и поворот, для остальных – габарит. Линия и точка не меняются, когда Revit подрезает стыки
+        /// из-за соседних элементов, поэтому соседи не попадают в «изменённые».
+        /// </summary>
+        static string Geom(Element e, BoundingBoxXYZ bb, Dictionary<string, string> pars)
         {
+            Location loc = e.Location;
+            var lc = loc as LocationCurve;
+            if (lc != null && lc.Curve != null && lc.Curve.IsBound)
+            {
+                XYZ a = lc.Curve.GetEndPoint(0), b = lc.Curve.GetEndPoint(1);
+                return Mm(a.X) + ";" + Mm(a.Y) + ";" + Mm(a.Z) + ";" + Mm(b.X) + ";" + Mm(b.Y) + ";" + Mm(b.Z);
+            }
+            var lp = loc as LocationPoint;
+            if (lp != null)
+            {
+                XYZ p = lp.Point;
+                double rot = 0;
+                try { rot = lp.Rotation; } catch { }
+                pars["Поворот"] = Math.Round(rot * 180 / Math.PI).ToString(CultureInfo.InvariantCulture) + "°";
+                string s = Mm(p.X) + ";" + Mm(p.Y) + ";" + Mm(p.Z);
+                return s + ";" + s;
+            }
             return Mm(bb.Min.X) + ";" + Mm(bb.Min.Y) + ";" + Mm(bb.Min.Z) + ";" + Mm(bb.Max.X) + ";" + Mm(bb.Max.Y) + ";" + Mm(bb.Max.Z);
         }
 

@@ -21,6 +21,9 @@ namespace BimVersions.Addin
         [DataMember(Name = "elements")] public int Elements { get; set; }
         [DataMember(Name = "file")] public string File { get; set; }
         [DataMember(Name = "ms")] public long ReadMs { get; set; }
+        /// <summary>Формат снимка: 2 – положение по линии/точке расположения (0.2.1 и новее).</summary>
+        [DataMember(Name = "fmt")] public int Format { get; set; }
+        public const int CurrentFormat = 2;
 
         public DateTime When
         {
@@ -104,14 +107,19 @@ namespace BimVersions.Addin
             Directory.CreateDirectory(Path.Combine(Folder, "versions"));
             int n = Last == null ? 1 : Last.Number + 1;
             string rel = Path.Combine("versions", "v" + n.ToString("000") + ".json");
+            // Версии неизменяемы: если файл с таким номером уже есть (журнал пересоздан), берём следующий свободный номер.
+            while (File.Exists(Path.Combine(Folder, rel)))
+            {
+                n++;
+                rel = Path.Combine("versions", "v" + n.ToString("000") + ".json");
+            }
             string full = Path.Combine(Folder, rel);
-            if (File.Exists(full)) throw new IOException("Версия уже существует: " + full);
             var snap = new Snapshot(Name, n, states);
             SnapshotJson.Save(snap, full);
             var vi = new VersionInfo
             {
                 Number = n, Date = DateTime.Now.ToString("s"), Author = author, Comment = comment,
-                Elements = states.Count, File = rel, ReadMs = readMs,
+                Elements = states.Count, File = rel, ReadMs = readMs, Format = VersionInfo.CurrentFormat,
             };
             Versions.Add(vi);
             cache[n] = snap;

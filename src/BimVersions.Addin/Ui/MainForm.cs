@@ -247,7 +247,7 @@ namespace BimVersions.Addin.Ui
             btnSelect = Theme.Btn("Выбрать элементы в модели", true);
             btnSelect.Location = new Point(x, y); btnSelect.Size = new Size(w, 38); y += 46;
             btnSelect.Click += delegate { ApplySelection(); };
-            var btnSave = Theme.Btn("Сохранить набор выбора", false);
+            var btnSave = Theme.Btn("Сохранить набор", false);
             btnSave.Location = new Point(x, y); btnSave.Size = new Size(w / 2 - 4, 32);
             btnSave.Click += delegate { SaveSet(); };
             var btnReset = Theme.Btn("Сбросить показ", false);
@@ -618,6 +618,9 @@ namespace BimVersions.Addin.Ui
                 cmp = Analysis.Compare(older, from, newer, to, host.User);
                 patterns = Analysis.Patterns(cmp, 3);
                 WriteLastCompare();
+                int ff = from.Format, tf = to == null ? VersionInfo.CurrentFormat : to.Format;
+                if (ff != tf)
+                    MessageBox.Show(this, "Версии сняты разными версиями плагина (формат " + ff + " и " + tf + "): геометрия может показаться изменённой у всех элементов. Зафиксируйте новую версию и сравнивайте с ней.", "BIM-Версии", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 Storage.Log(store, "Сравнение " + from.Label + " → " + cmp.ToLabel + ": создано " + cmp.Count(EventKind.Created) + ", изменено " + cmp.Count(EventKind.Modified) + ", удалено " + cmp.Count(EventKind.Removed) + ", параметры " + (cmp.Count(EventKind.ParamFilled) + cmp.Count(EventKind.ParamAdded) + cmp.Count(EventKind.ParamRemoved)) + "; " + cmp.Ms + " мс");
             }
             catch (Exception ex)
