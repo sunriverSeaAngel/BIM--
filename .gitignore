@@ -4,3 +4,4 @@ tests/bin/
 __pycache__/
 tests/*.dll
 tests/*.exe
+tests/ui-preview/*.exe

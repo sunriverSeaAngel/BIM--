@@ -16,12 +16,17 @@ namespace BimVersions.Core
         [DataMember(Name = "type")] public string Type { get; set; }
         [DataMember(Name = "params")] public Dictionary<string, string> Parameters { get; set; }
         [DataMember(Name = "geom")] public string GeometryHash { get; set; }
+        // Поля для показа человеку; в сравнении не участвуют.
+        [DataMember(Name = "name", EmitDefaultValue = false)] public string Name { get; set; }
+        [DataMember(Name = "id", EmitDefaultValue = false)] public string ElementId { get; set; }
+        [DataMember(Name = "level", EmitDefaultValue = false)] public string Level { get; set; }
 
         public ElementState Clone()
         {
             return new ElementState
             {
                 UniqueId = UniqueId, Category = Category, Family = Family, Type = Type, GeometryHash = GeometryHash,
+                Name = Name, ElementId = ElementId, Level = Level,
                 Parameters = Parameters == null ? null : new Dictionary<string, string>(Parameters),
             };
         }
@@ -52,6 +57,13 @@ namespace BimVersions.Core
             }
             Elements = list;
             Index = index;
+        }
+
+        /// <summary>Элемент по UniqueId или null.</summary>
+        public ElementState Find(string uniqueId)
+        {
+            ElementState e;
+            return uniqueId != null && Index.TryGetValue(uniqueId, out e) ? e : null;
         }
     }
 
