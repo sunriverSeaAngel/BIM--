@@ -17,33 +17,37 @@ namespace BimVersions.Core
         [DataMember(Name = "params")] public Dictionary<string, string> Parameters { get; set; }
         [DataMember(Name = "geom")] public string GeometryHash { get; set; }
 
-        public ElementState Clone() => new ElementState
+        public ElementState Clone()
         {
-            UniqueId = UniqueId, Category = Category, Family = Family, Type = Type, GeometryHash = GeometryHash,
-            Parameters = Parameters == null ? null : new Dictionary<string, string>(Parameters),
-        };
+            return new ElementState
+            {
+                UniqueId = UniqueId, Category = Category, Family = Family, Type = Type, GeometryHash = GeometryHash,
+                Parameters = Parameters == null ? null : new Dictionary<string, string>(Parameters),
+            };
+        }
     }
 
     /// <summary>Версия модели: набор состояний элементов с уникальными UniqueId.</summary>
     public sealed class Snapshot
     {
-        public string ModelId { get; }
-        public int Version { get; }
-        public IReadOnlyList<ElementState> Elements { get; }
-        internal Dictionary<string, ElementState> Index { get; }
+        public string ModelId { get; private set; }
+        public int Version { get; private set; }
+        public IReadOnlyList<ElementState> Elements { get; private set; }
+        internal Dictionary<string, ElementState> Index { get; private set; }
 
         public Snapshot(string modelId, int version, IEnumerable<ElementState> elements)
         {
             ModelId = modelId;
             Version = version;
-            var list = elements?.ToList() ?? throw new ArgumentNullException(nameof(elements));
+            if (elements == null) throw new ArgumentNullException("elements");
+            var list = elements.ToList();
             var index = new Dictionary<string, ElementState>(list.Count, StringComparer.Ordinal);
             foreach (var e in list)
             {
                 if (string.IsNullOrEmpty(e.UniqueId))
                     throw new ArgumentException("Элемент без UniqueId");
                 if (index.ContainsKey(e.UniqueId))
-                    throw new ArgumentException($"Повтор UniqueId в версии {version}: {e.UniqueId}");
+                    throw new ArgumentException("Повтор UniqueId в версии " + version + ": " + e.UniqueId);
                 index.Add(e.UniqueId, e);
             }
             Elements = list;
@@ -56,11 +60,11 @@ namespace BimVersions.Core
     /// <summary>Изменение одного элемента между двумя версиями.</summary>
     public sealed class ElementChange
     {
-        public string UniqueId { get; }
-        public ChangeKind Kind { get; }
-        public string Category { get; }
+        public string UniqueId { get; private set; }
+        public ChangeKind Kind { get; private set; }
+        public string Category { get; private set; }
         /// <summary>«Семейство», «Тип», «Геометрия», «Параметр:&lt;имя&gt;».</summary>
-        public IReadOnlyList<string> Attributes { get; }
+        public IReadOnlyList<string> Attributes { get; private set; }
 
         public ElementChange(string uniqueId, ChangeKind kind, string category, IReadOnlyList<string> attributes)
         {
@@ -71,15 +75,15 @@ namespace BimVersions.Core
     /// <summary>Результат сравнения пары версий.</summary>
     public sealed class ChangeSet
     {
-        public int FromVersion { get; }
-        public int ToVersion { get; }
-        public IReadOnlyList<ElementChange> Changes { get; }
+        public int FromVersion { get; private set; }
+        public int ToVersion { get; private set; }
+        public IReadOnlyList<ElementChange> Changes { get; private set; }
 
         public ChangeSet(int from, int to, IReadOnlyList<ElementChange> changes)
         {
             FromVersion = from; ToVersion = to; Changes = changes;
         }
 
-        public int Count(ChangeKind kind) => Changes.Count(c => c.Kind == kind);
+        public int Count(ChangeKind kind) { return Changes.Count(c => c.Kind == kind); }
     }
 }

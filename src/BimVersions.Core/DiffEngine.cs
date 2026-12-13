@@ -8,13 +8,14 @@ namespace BimVersions.Core
     {
         public static ChangeSet Compare(Snapshot older, Snapshot newer)
         {
-            if (older == null) throw new ArgumentNullException(nameof(older));
-            if (newer == null) throw new ArgumentNullException(nameof(newer));
+            if (older == null) throw new ArgumentNullException("older");
+            if (newer == null) throw new ArgumentNullException("newer");
             var changes = new List<ElementChange>();
 
+            ElementState prev;
             foreach (var e in newer.Elements)
             {
-                if (!older.Index.TryGetValue(e.UniqueId, out var prev))
+                if (!older.Index.TryGetValue(e.UniqueId, out prev))
                 {
                     // EARS-06: нет совпадающего UniqueId – элемент добавлен, даже если геометрия совпадает с удалённым.
                     changes.Add(new ElementChange(e.UniqueId, ChangeKind.Added, e.Category, Array.Empty<string>()));

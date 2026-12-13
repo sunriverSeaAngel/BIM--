@@ -5,9 +5,9 @@ namespace BimVersions.Core
 {
     public sealed class ChangeStats
     {
-        public Dictionary<ChangeKind, int> ByKind { get; } = new Dictionary<ChangeKind, int>();
-        public Dictionary<string, int> ByCategory { get; } = new Dictionary<string, int>();
-        public Dictionary<string, int> ByAttribute { get; } = new Dictionary<string, int>();
+        public readonly Dictionary<ChangeKind, int> ByKind = new Dictionary<ChangeKind, int>();
+        public readonly Dictionary<string, int> ByCategory = new Dictionary<string, int>();
+        public readonly Dictionary<string, int> ByAttribute = new Dictionary<string, int>();
 
         public static ChangeStats From(ChangeSet cs)
         {
@@ -21,6 +21,10 @@ namespace BimVersions.Core
             return s;
         }
 
-        static void Inc<T>(Dictionary<T, int> d, T key) => d[key] = d.TryGetValue(key, out var v) ? v + 1 : 1;
+        static void Inc<T>(Dictionary<T, int> d, T key)
+        {
+            int v;
+            d[key] = d.TryGetValue(key, out v) ? v + 1 : 1;
+        }
     }
 }
