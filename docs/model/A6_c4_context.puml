@@ -1,0 +1,33 @@
+@startuml A6_c4_context
+!include <C4/C4_Container>
+LAYOUT_TOP_DOWN()
+skinparam defaultFontName "DejaVu Sans"
+title ИУС «BIM-Версии»: контекст и контейнеры (C4, уровни 1–2)
+
+Person(designer, "Проектировщик раздела", "публикует модель, смотрит изменения смежников")
+Person(manager, "BIM-менеджер / ГИП", "правила, проверка, выпуск, решения по ИИ-предложениям")
+Person(dev, "Разработчик плагина", "утверждает работу ИИ-агента разработки")
+
+System_Boundary(ius, "ИУС «BIM-Версии»") {
+  Container(addin, "Надстройка Revit", "C#, Windows Forms, Revit API", "окна U1–U3, M1–M4; выбор в модели")
+  Container(core, "Ядро BimVersions.Core", "C#, без Revit", "снимки, сравнение, статистика, дельты")
+  ContainerDb(share, "Общая папка", "файловый сервер, JSON", "версии, журнал событий, журнал решений")
+  Container(mcp, "MCP-серверы", "Python, stdio", "versions, tasks, reports, clashes: чтение и черновики")
+}
+
+System_Ext(revit, "Autodesk Revit 2022–2026", "модели .rvt")
+System_Ext(nw, "Navisworks", "отчёт о коллизиях XML")
+System_Ext(llm, "Внешний ИИ-сервис (опционально)", "только агрегаты, HTTPS")
+System_Ext(agent, "ИИ-агент (Claude Code и др.)", "работает в harness")
+
+Rel(designer, addin, "команды на ленте")
+Rel(manager, addin, "утверждает / отклоняет")
+Rel(addin, revit, "Revit API: чтение элементов, показ на виде")
+Rel(addin, core, "вызывает")
+Rel(core, share, "читает / пишет версии")
+Rel(addin, nw, "импорт XML")
+Rel(addin, llm, "агрегаты → текст сводки", "черновик + gate")
+Rel(agent, mcp, "инструменты", "MCP")
+Rel(mcp, share, "только чтение и черновики")
+Rel(dev, agent, "human-gates HG-1…HG-4")
+@enduml
