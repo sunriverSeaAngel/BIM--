@@ -19,14 +19,6 @@
 
 Автор: А. А. Кизченко, группа МСМТ-253.
 
-## Как загрузить на GitHub
+## Репозиторий
 
-1. Создайте на GitHub пустой репозиторий (без README).
-2. Распакуйте архив и выполните в папке репозитория:
-
-```bash
-git remote add origin https://github.com/<логин>/<репозиторий>.git
-git push -u origin main
-```
-
-История коммитов и журнал SDD-цикла сохранятся.
+https://github.com/sunriverSeaAngel/BIM--
